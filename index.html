@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7fb">
+  <meta name="description" content="Read original ASTRION comic episodes from ASTRION STUDIOS.">
+  <title>ASTRION STUDIOS — Comics</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="astrion-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="ASTRION STUDIOS home">
+      <span class="brand-mark">A</span>
+      <span class="brand-name">ASTRION <small>STUDIOS</small></span>
+    </a>
+    <button class="icon-button" id="searchToggle" aria-label="Search episodes" title="Search">⌕</button>
+  </header>
+
+  <main id="home">
+    <section class="welcome section-pad">
+      <div class="eyebrow"><span class="live-dot"></span> OFFICIAL COMIC UNIVERSE</div>
+      <h1>Stories beyond<br><span>the universe.</span></h1>
+      <p>Discover the worlds, characters and untold stories of ASTRION.</p>
+      <a class="primary-button" href="#episodes">Explore episodes <span>→</span></a>
+      <div class="welcome-art" aria-hidden="true">
+        <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+        <div class="art-core"></div>
+        <span class="art-caption">A NEW UNIVERSE<br><b>AWAITS YOU</b></span>
+      </div>
+    </section>
+
+    <section class="section-pad episodes-section" id="episodes">
+      <div class="section-title">
+        <div><div class="eyebrow">READ THE STORY</div><h2>Latest episodes</h2></div>
+        <span class="section-count" id="episodeCount">—</span>
+      </div>
+      <label class="search-box" id="searchBox">
+        <span>⌕</span><input id="episodeSearch" type="search" placeholder="Search episodes, arcs or sagas..." autocomplete="off">
+      </label>
+      <div id="episodeGrid" class="episode-grid">
+        <div class="loading-card"><span class="spinner"></span>Loading ASTRION…</div>
+      </div>
+      <p id="episodeStatus" class="status-note" aria-live="polite"></p>
+    </section>
+
+    <section class="universe-card section-pad" id="universe">
+      <div class="eyebrow">ONE CONNECTED UNIVERSE</div>
+      <h2>Every world has<br>a story to tell.</h2>
+      <p>ASTRION is an original comic universe shaped by courage, friendship, conflict and the unknown.</p>
+      <a class="text-link" href="#about">About the studio <span>→</span></a>
+      <div class="universe-mark">A.</div>
+    </section>
+
+    <section class="about section-pad" id="about">
+      <div class="eyebrow">THE CREATIVE UNIVERSE</div>
+      <h2>ASTRION STUDIOS</h2>
+      <p>The official home of the ASTRION comic universe. New chapters, new worlds and stories still waiting to be discovered.</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a class="nav-item active" href="#home"><span>⌂</span><small>Home</small></a>
+    <a class="nav-item" href="#episodes"><span>▤</span><small>Episodes</small></a>
+    <a class="nav-item" href="#universe"><span>◎</span><small>Universe</small></a>
+    <a class="nav-item" href="#about"><span>◯</span><small>Studio</small></a>
+  </nav>
+
+  <section class="reader" id="reader" aria-hidden="true">
+    <header class="reader-header">
+      <button class="icon-button" id="closeReader" aria-label="Close reader">←</button>
+      <div class="reader-heading"><small>ASTRION DIGITAL COMIC</small><h2 id="readerTitle">Episode</h2></div>
+      <button class="icon-button" id="readerMore" aria-label="Reader options">⋯</button>
+    </header>
+    <div class="reader-subtitle" id="readerInfo"></div>
+    <div class="reader-toolbar">
+      <div class="mode-switch" role="group" aria-label="Reading mode">
+        <button id="verticalMode" class="mode-button active" type="button">Vertical</button>
+        <button id="pageMode" class="mode-button" type="button">Page by page</button>
+      </div>
+      <button class="small-control" id="fullscreenButton" type="button">⛶ Fullscreen</button>
+    </div>
+    <div class="reader-content" id="readerContent">
+      <div class="reader-pages" id="readerPages"></div>
+    </div>
+    <footer class="reader-footer" id="readerFooter">
+      <button class="reader-step" id="prevPage" type="button">← Previous</button>
+      <span id="pageCounter">PAGE —</span>
+      <button class="reader-step next" id="nextPage" type="button">Next →</button>
+    </footer>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer class="site-footer">© <span id="year"></span> ASTRION STUDIOS · ALL RIGHTS RESERVED</footer>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+    }
+  </script>
+</body>
+</html>
