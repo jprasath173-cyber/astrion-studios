@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Explore the official ASTRION universe. Read comic episodes, discover characters and follow every saga.">
+  <title>ASTRION STUDIOS — The Official Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="announcement"><span class="pulse"></span> THE ASTRION UNIVERSE — OFFICIAL DIGITAL COMIC PLATFORM</div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="ASTRION STUDIOS home">
+      <span class="brand-mark">A</span><span>ASTRION<span class="brand-light"> STUDIOS</span></span>
+    </a>
+    <nav class="desktop-nav">
+      <a class="active" href="#home">Home</a><a href="#episodes">Episodes</a><a href="#universe">Universe</a><a href="#about">About</a>
+    </nav>
+    <a class="header-cta" href="#episodes">Explore comics <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> AN ORIGINAL COSMIC SAGA</div>
+        <h1>EVERY UNIVERSE<br>HAS A <em>BEGINNING.</em></h1>
+        <p class="hero-lead">Enter ASTRION — an expanding universe of heroes, impossible powers, ancient secrets and stories that reach beyond existence.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#episodes">Discover episodes <span>→</span></a><a class="text-link" href="#universe">Explore the universe <span>↗</span></a></div>
+        <div class="hero-meta"><div><strong>ORIGINAL</strong><small>STORY UNIVERSE</small></div><i></i><div><strong>COMIC</strong><small>EPISODIC SERIES</small></div><i></i><div><strong>INFINITE</strong><small>POSSIBILITIES</small></div></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract cosmic artwork">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="planet"></div><div class="planet-glow"></div>
+        <div class="hero-art-label"><span>ASTRION / 001</span><b>THE UNIVERSE AWAITS</b></div>
+      </div>
+      <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 / 04</span></div>
+    </section>
+
+    <section class="section episodes-section" id="episodes">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE STORY CONTINUES</div><h2>Latest <em>episodes.</em></h2><p class="section-intro">Every chapter opens another door into the ASTRION universe.</p></div>
+        <a class="text-link" href="#episodes">VIEW ALL EPISODES <span>↗</span></a>
+      </div>
+      <div id="episodeGrid" class="episode-grid">
+        <div class="loading-card"><div class="loader"></div><span>Loading the universe…</span></div>
+      </div>
+      <p id="episodeStatus" class="status-note"></p>
+    </section>
+
+    <section class="universe-section" id="universe">
+      <div class="universe-content">
+        <div class="eyebrow">MORE THAN A STORY</div>
+        <h2>A universe built<br>to go <em>beyond.</em></h2>
+        <p>From distant worlds to extraordinary characters, ASTRION is an interconnected story universe shaped by courage, conflict, friendship and the unknown.</p>
+        <a class="button button-outline" href="#about">Discover ASTRION <span>→</span></a>
+      </div>
+      <div class="universe-stats">
+        <div class="stat"><strong>01</strong><span>ONE CONNECTED UNIVERSE</span></div>
+        <div class="stat"><strong>∞</strong><span>STORIES YET TO BE TOLD</span></div>
+        <div class="stat"><strong>ALL</strong><span>WORLDS. ONE DESTINY.</span></div>
+      </div>
+    </section>
+
+    <section class="about-section section" id="about">
+      <div class="about-symbol">A<span>.</span></div>
+      <div><div class="eyebrow">THE CREATIVE UNIVERSE</div><h2>Welcome to<br><em>ASTRION STUDIOS.</em></h2><p>ASTRION STUDIOS is the home of the ASTRION comic universe — bringing its stories, characters and worlds together in one official destination.</p></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">A</span><span>ASTRION<span class="brand-light"> STUDIOS</span></span></a><span>© <span id="year"></span> ASTRION STUDIOS. ALL RIGHTS RESERVED.</span><a href="admin.html">STUDIO ACCESS ↗</a></footer>
+
+  <div class="reader" id="reader" aria-hidden="true">
+    <div class="reader-top"><div><span class="reader-kicker">ASTRION DIGITAL COMIC</span><h2 id="readerTitle">Episode title</h2></div><button id="closeReader" class="close-button" aria-label="Close reader">✕</button></div>
+    <div class="reader-info" id="readerInfo"></div>
+    <div class="reader-pages" id="readerPages"></div>
+    <div class="reader-bottom"><button id="prevPage" class="button button-outline">← Previous</button><span id="pageCounter">PAGE 1</span><button id="nextPage" class="button button-primary">Next →</button></div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
