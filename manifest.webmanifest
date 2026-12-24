@@ -1,0 +1,13 @@
+{
+  "name": "ASTRION STUDIOS",
+  "short_name": "ASTRION",
+  "description": "Official ASTRION comic universe",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f7fb",
+  "theme_color": "#f7f7fb",
+  "icons": [
+    {"src":"astrion-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+  ]
+}
