@@ -390,3 +390,34 @@ body.reader-open{overflow:hidden}
     transition-duration:.01ms!important;
   }
 }
+
+/* ASTRION DARK COMIC THEME */
+:root {
+  --bg:#090910;
+  --surface:#151421;
+  --ink:#f4f1ff;
+  --muted:#aaa5bd;
+  --line:#393149;
+  --violet:#a58aff;
+  --violet-dark:#7051d8;
+  --soft:#211b35;
+}
+body { background:#090910 !important; color:#f4f1ff !important; }
+.topbar,.bottom-nav,.reader-header,.reader-toolbar,.reader-footer {
+  background:#11101a !important;
+  border-color:#393149 !important;
+}
+.welcome {
+  background:linear-gradient(135deg,#100d1c,#30204f) !important;
+}
+.search-box,.episode-card {
+  background:#151421 !important;
+  border-color:#49405f !important;
+}
+.episode-body h3,.section-title h2,.about h2 {
+  color:#fff !important;
+}
+.reader { background:#08080d !important; }
+.reader-content { background:#08080d !important; }
+.reader-subtitle { background:#171521 !important; }
+.mode-switch { background:#211d2d !important; }
